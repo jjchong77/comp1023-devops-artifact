@@ -8,9 +8,11 @@ on:
 
 jobs:
   run-script:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps: 
-      - name: checkout
+      - name: checkout repo
         uses: actions/checkout@v4
-      - name: run
-        run: scripts/check_artifact.cmd
+      - name: build docker image
+        run: docker build -t shipit .
+      - name: run docker container
+        run: docker run shipit
